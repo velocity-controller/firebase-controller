@@ -1,0 +1,64 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2757
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww13040\viewh13600\viewkind0
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f0\fs36 \cf0 <!DOCTYPE html>\
+<html>\
+<head>\
+  <meta charset="utf-8">\
+  <title>Firebase Controller</title>\
+</head>\
+<body>\
+\
+<h2>Remote Controller</h2>\
+\
+<label>Agent:</label><br>\
+<select id="agent">\
+  <option value="mac-01">mac-01</option>\
+</select><br><br>\
+\
+<label>Command:</label><br>\
+<select id="command">\
+  <option value="PROCESS">PROCESS</option>\
+</select><br><br>\
+\
+<label>Target:</label><br>\
+<input id="target" placeholder="EventA"><br><br>\
+\
+<button onclick="sendCommand()">EXECUTE</button>\
+\
+<script type="module">\
+  import \{ initializeApp \} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";\
+  import \{ getDatabase, ref, update \} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";\
+\
+  const firebaseConfig = \{\
+    apiKey: "API_KEY",\
+    authDomain: "PROJECT.firebaseapp.com",\
+    databaseURL: "https://PROJECT.firebaseio.com",\
+    projectId: "PROJECT"\
+  \};\
+\
+  const app = initializeApp(firebaseConfig);\
+  const db = getDatabase(app);\
+\
+  window.sendCommand = function () \{\
+    const agent = document.getElementById("agent").value;\
+    const command = document.getElementById("command").value;\
+    const target = document.getElementById("target").value;\
+\
+    update(ref(db, "agents/" + agent), \{\
+      command: command,\
+      target: target,\
+      status: "queued"\
+    \});\
+\
+    alert("Command sent!");\
+  \};\
+</script>\
+\
+</body>\
+</html>\
+}
